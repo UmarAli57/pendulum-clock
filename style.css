@@ -1,0 +1,245 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    user-select: none;
+}
+html{
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+:root{
+    --darkest-brown: #371f0e;
+    --darker-brown: #552e12;
+    --dark-brown: #602809;
+    --medium-brown: #602809;
+    --light-brown: #ab5b26;
+    --pendulum: #e0d19e; 
+    --pendulum-area: 1.8rem;
+    --center-area: 0.7rem;
+    --border: 1px solid rgba(0,0,0,0.2);
+}
+body{
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, var(--light-brown), var(--pendulum));
+    z-index: -1;
+}
+.top{
+    position: absolute;
+    width: 250px;
+    height: 2.5rem;
+    border: var(--border);
+    margin-top: 3rem;
+    border-top-left-radius: 100%;
+    border-top-right-radius: 100%;
+    border-bottom-right-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    z-index: 100;
+    background: var(--darker-brown);
+    animation: clock 4s ease infinite;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    width: 230px;
+    min-height: 400px;
+    height: auto;
+    border: var(--border);
+    margin: 5.5rem auto 2rem;
+    border-top: none;
+    padding-bottom: 1.4rem;
+    position: relative;
+    z-index: 50;
+    overflow: visible;
+    background:
+    repeating-linear-gradient(
+        to right,
+        rgba(0,0,0,0.08) 0px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0) 4px
+    ),
+    linear-gradient(
+        to bottom,
+        #6b3f1e,
+        #b1783f,
+        #4e2d16
+    );
+    background-blend-mode: overlay;
+    animation: clock 4s ease infinite;
+}
+@keyframes clock {
+    0%, 100%{
+        transform: translateY(10px);
+    }
+    50%{
+        transform: translateY(-10px);
+    }
+}
+.container::after{
+    content: '';
+    position: absolute;
+    width: 180%;
+    height: 4rem;
+    border-radius: 50%;
+    bottom: -5rem;
+    background: radial-gradient(rgba(0,0,0,0.24), transparent, transparent);
+    z-index: 50;
+}
+.container .clock-body{
+    width: 85%;
+    min-height: 23rem;
+    height: auto;
+    border-top: none;
+    position: relative;
+    box-shadow: inset 5px 5px 15px -5px var(--dark-brown), inset -5px -5px 15px -6px var(--medium-brown);
+    background: linear-gradient(to bottom, #6b3f1e, #b1783f, #4e2d16),
+    linear-gradient(to right, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+
+}
+.container .clock-body .analog{
+    width: 84%;
+    height: 160px;
+    margin: auto;
+    border: var(--border);
+    border-radius: 50%;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+    box-shadow: 4px 4px 10px -8px var(--darkest-brown), -4px -4px 10px -8px var(--darkest-brown);
+    background: linear-gradient(var(--darker-brown), var(--light-brown));
+}
+.container .clock-body .analog .clock{
+    width: 92%;
+    height: 92%;
+    border-radius: 50%;
+    background-color: #212121;
+    box-shadow:  inset 3px 3px 10px -5px var(--darkest-brown), inset -3px -3px 10px -5px var(--dark-brown);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.container .clock-body .analog .clock::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    background: url("img/clock.png") no-repeat center center/cover;
+}
+
+.container .clock-body .analog .clock .center{
+    width: var(--center-area);
+    height: var(--center-area);
+    border: var(--border);
+    border-radius: 50%;
+    background-color: #f3eeee;
+    z-index: 100;
+}
+.container .clock-body .analog .clock .hour{
+    width: 0.27rem;
+    height: 2.5rem;
+    background-color: red;
+    border-radius: 1rem;
+    position: absolute;
+    top: 23%;
+    transform-origin: bottom;
+}
+.container .clock-body .analog .clock .minute{
+    width: 0.2rem;
+    height: 3.2rem;
+    background-color: green;
+    border-radius: 1rem;
+    position: absolute;
+    top: 16%;
+    transform-origin: bottom;
+}
+.container .clock-body .analog .clock .second{
+    width: 0.1rem;
+    height: 4rem;
+    background-color: #fff;
+    border-radius: 1rem;
+    position: absolute;
+    top: 6.5%;
+    transform-origin: bottom;
+}
+
+.container .clock-body .pendulum{
+    width: 0.3rem;
+    height: 8rem;
+    border: var(--border);
+    border-radius: 1rem;
+    position: relative;
+    top: -0.5rem;
+    margin: auto;
+    transform-origin: top;
+    background-color: var(--darkest-brown);
+    overflow: visible;
+}
+.container .clock-body .pendulum.start{
+    animation: pendulum 3s ease infinite;
+}
+.container .clock-body .pendulum span{
+    width: var(--pendulum-area);
+    height: var(--pendulum-area);
+    position: absolute;
+    border-radius: 50%;
+    bottom: -1rem;
+    left: -0.77rem;
+    z-index: 5;
+    background-color: #f7cda1;
+}
+.container .clock-body .pendulum.start span{
+    animation: pendulum 3s ease infinite;
+}
+@keyframes pendulum {
+    0%,100%{
+        transform: rotateZ(20deg);
+    }
+    50%{
+        transform: rotateZ(-20deg);
+    }
+}
+
+.container .clock-body .digital {
+    position: relative;
+    width: 80%;
+    min-height: 3rem;
+    border-top: var(--border);
+    margin: 2rem auto 1rem;
+    background-color: var(--pendulum);
+    color: #212121;
+    box-shadow:  inset 3px 3px 10px -5px var(--darkest-brown), inset -3px -3px 10px -5px var(--dark-brown);
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.container .clock-body .digital .clock{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
