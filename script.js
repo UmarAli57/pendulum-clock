@@ -14,9 +14,9 @@ let digitalState = {
 
 function changeAnalogTime(nodeObj){
     const date = new Date();
-    hour = date.getHours() * 30;    // 30 deg for 1 hour
-    minute = date.getMinutes() * 6; // 6 deg for 1 min
     second = date.getSeconds() * 6; // 6 deg for 1 second
+    minute = date.getMinutes() * 6; // 6 deg for 1 min
+    hour = date.getHours() * (30 + minute / 120);    // 30 deg for 1 hour
 
     nodeObj.hour.style.transform = `rotateZ(${hour}deg)`;
     nodeObj.minute.style.transform = `rotateZ(${minute}deg)`;
@@ -27,7 +27,6 @@ function changeAnalogTime(nodeObj){
 function changeDigitalTime(nodeObj){
     const date = new Date();
     hour = date.getHours();
-    hour = hour == "0" ? "12" : hour;
     minute = date.getMinutes();
     second = date.getSeconds();
 
